@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Invitación Jurásica</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    overflow:hidden;
+    height:100vh;
+    font-family:'Trebuchet MS', sans-serif;
+    background:linear-gradient(#87CEEB,#c8f7c5);
+}
+
+.cielo{
+    position:absolute;
+    width:100%;
+    height:100%;
+}
+
+.nube{
+    position:absolute;
+    font-size:60px;
+    animation:nubes 30s linear infinite;
+}
+
+.nube:nth-child(1){
+    top:10%;
+    animation-duration:35s;
+}
+
+.nube:nth-child(2){
+    top:25%;
+    animation-duration:25s;
+}
+
+@keyframes nubes{
+    from{
+        left:-200px;
+    }
+    to{
+        left:110%;
+    }
+}
+
+.volcan{
+    position:absolute;
+    bottom:0;
+    left:50%;
+    transform:translateX(-50%);
+    font-size:250px;
+}
+
+.humo{
+    position:absolute;
+    bottom:250px;
+    left:50%;
+    transform:translateX(-50%);
+    font-size:40px;
+    animation:humo 4s infinite;
+}
+
+@keyframes humo{
+    0%{
+        opacity:1;
+        transform:translateX(-50%) translateY(0);
+    }
+    100%{
+        opacity:0;
+        transform:translateX(-50%) translateY(-150px);
+    }
+}
+
+.dino{
+    position:absolute;
+    bottom:40px;
+    font-size:120px;
+    animation:caminar 18s linear infinite;
+}
+
+@keyframes caminar{
+    from{
+        left:-200px;
+    }
+    to{
+        left:110%;
+    }
+}
+
+.contenido{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    text-align:center;
+    background:rgba(255,255,255,.85);
+    padding:35px;
+    border-radius:25px;
+    backdrop-filter:blur(5px);
+    box-shadow:0 0 25px rgba(0,0,0,.3);
+    z-index:10;
+}
+
+h1{
+    color:#2d6a4f;
+    font-size:3rem;
+    animation:latido 2s infinite;
+}
+
+@keyframes latido{
+    50%{
+        transform:scale(1.05);
+    }
+}
+
+h2{
+    margin:15px 0;
+    color:#1b4332;
+}
+
+.info{
+    margin:10px 0;
+    font-size:1.2rem;
+}
+
+#contador{
+    font-size:1.8rem;
+    color:#d62828;
+    margin-top:20px;
+    font-weight:bold;
+}
+
+.nombre{
+    font-size:4rem;
+    color:#ff9f1c;
+    text-shadow:
+        0 0 10px #ffd60a,
+        0 0 20px #ffd60a,
+        0 0 30px #ffd60a;
+    animation:brillo 2s infinite alternate;
+}
+
+@keyframes brillo{
+    from{
+        transform:scale(1);
+    }
+    to{
+        transform:scale(1.08);
+    }
+}
+
+.globos{
+    position:absolute;
+    top:20px;
+    width:100%;
+    text-align:center;
+    font-size:60px;
+    animation:flotar 4s ease-in-out infinite;
+}
+
+@keyframes flotar{
+    50%{
+        transform:translateY(-20px);
+    }
+}
+
+.palmera{
+    position:absolute;
+    bottom:0;
+    font-size:150px;
+}
+
+.izquierda{
+    left:20px;
+}
+
+.derecha{
+    right:20px;
+}
+
+.huevo{
+    position:absolute;
+    font-size:60px;
+    animation:saltar 2s infinite;
+}
+
+.huevo1{
+    bottom:120px;
+    left:10%;
+}
+
+.huevo2{
+    bottom:120px;
+    right:10%;
+}
+
+@keyframes saltar{
+    50%{
+        transform:translateY(-15px);
+    }
+}
+
+.estrella{
+    position:absolute;
+    font-size:35px;
+    animation:parpadear 2s infinite;
+}
+
+.estrella1{
+    top:100px;
+    left:15%;
+}
+
+.estrella2{
+    top:180px;
+    right:15%;
+}
+
+.estrella3{
+    top:250px;
+    left:70%;
+}
+
+@keyframes parpadear{
+    50%{
+        opacity:0.2;
+        transform:scale(1.5);
+    }
+}
+
+.ubicacion{
+    display:inline-block;
+    margin-top:15px;
+    padding:15px 30px;
+    background:#ff6b35;
+    color:white;
+    text-decoration:none;
+    border-radius:50px;
+    font-size:1.2rem;
+    font-weight:bold;
+    animation:botonSaltar 1s infinite;
+}
+
+
+
+@keyframes botonSaltar{
+    50%{
+        transform:translateY(-8px);
+    }
+}
+
+.dinoGigante{
+    position:fixed;
+    left:-30px;
+    bottom:20px;
+    font-size:280px;
+    z-index:1;
+    animation:dinoMover 3s ease-in-out infinite;
+    transform-origin:bottom center;
+    user-select:none;
+}
+
+@keyframes dinoMover{
+    0%{
+        transform:rotate(-3deg) translateY(0);
+    }
+
+    50%{
+        transform:rotate(3deg) translateY(-15px);
+    }
+
+    100%{
+        transform:rotate(-3deg) translateY(0);
+    }
+}
+
+.dinoGigante{
+    position:fixed;
+    right:-30px;
+    bottom:20px;
+    font-size:280px;
+    z-index:1;
+    animation:dinoMover 3s ease-in-out infinite;
+}
+
+
+.dinoGigante img{
+    width:350px;
+    animation:dinoMover 3s ease-in-out infinite;
+}
+</style>
+</head>
+
+<body>
+
+
+    <div class="globos">
+    🎈 🎈 🎈
+    </div>
+
+<div class="palmera izquierda">🌴</div>
+<div class="palmera derecha">🌴</div>
+
+<div class="huevo huevo1">🥚</div>
+<div class="huevo huevo2">🥚</div>
+
+<div class="estrella estrella1">✨</div>
+<div class="estrella estrella2">⭐</div>
+<div class="estrella estrella3">✨</div>
+
+<div class="cielo">
+    <div class="nube">☁️</div>
+    <div class="nube">☁️</div>
+</div>
+
+<div class="humo">☁️☁️☁️</div>
+<div class="volcan">🌋</div>
+
+<div class="dino">🦖</div>
+
+<div class="contenido">
+    <h1>🦕 ¡Fiesta Jurásica! 🦖</h1>
+
+    <h2>Te invitamos al cumpleaños de</h2>
+
+    <h1 class="nombre">LIAM</h1>
+
+    <div class="info">📅 4 de Julio de 2026</div>
+    <div class="info">⏰ 4:00 PM</div>
+
+    <button class="ubicacion" id="btnUbicacion">
+    📍 Ver Ubicación
+</button>
+
+
+    <div id="contador"></div>
+    </div>
+
+    <audio id="rugido">
+    <source src="audio/rugido.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="dinoGigante">
+    <img src="img/rex.png" alt="T-Rex">
+</div>
+
+<script>
+document.getElementById("btnUbicacion").addEventListener("click", function() {
+
+    // Abrir primero
+    window.open(
+        "https://maps.app.goo.gl/WkHZMgZu3riP53nk7",
+        "_blank"
+    );
+
+    // Luego reproducir sonido
+    const rugido = document.getElementById("rugido");
+    rugido.currentTime = 0;
+    rugido.play().catch(() => {});
+
+    // Confeti
+    confetti({
+        particleCount: 150,
+        spread: 120,
+        origin:{ y:0.5 }
+    });
+
+});
+</script>
+</script>
+</script>
+
+<script>
+setInterval(()=>{
+    document.getElementById("rugido").play();
+},15000);
+</script>
+
+
+
+<script>
+
+const fechaFiesta = new Date("Jul 4, 2026 16:00:00").getTime();
+
+setInterval(()=>{
+
+let ahora = new Date().getTime();
+let distancia = fechaFiesta - ahora;
+
+let dias = Math.floor(distancia/(1000*60*60*24));
+let horas = Math.floor((distancia%(1000*60*60*24))/(1000*60*60));
+let minutos = Math.floor((distancia%(1000*60*60))/(1000*60));
+let segundos = Math.floor((distancia%(1000*60))/1000);
+
+document.getElementById("contador").innerHTML =
+"⏳ Faltan " +
+dias + " días " +
+horas + " horas " +
+minutos + " min " +
+segundos + " seg";
+
+},1000);
+
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+
+<script>
+setInterval(() => {
+    confetti({
+        particleCount: 30,
+        spread: 90,
+        origin: { y: 0.1 }
+    });
+}, 3000);
+</script>
+
+</body>
+</html>
